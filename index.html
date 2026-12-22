@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Feedback Intelligence</title>
+<style>
+:root{--navy:#142b3b;--ink:#1f3342;--muted:#607481;--line:#dce5e7;--bg:#f4f7f7;--teal:#087e81;--red:#c35447;--gray:#82929a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:24px}
+header h1{font-size:25px;margin:0;letter-spacing:-.5px}header p{margin:3px 0 0;color:#b9cad0;font-size:13px}
+.local{font-size:12px;padding:6px 12px;border:1px solid #57717b;border-radius:20px;white-space:nowrap}
+main{max-width:1230px;margin:auto;padding:25px 26px 48px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:7px 0}
+.panel,.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.push{margin-left:auto}
+button,.file{border:1px solid var(--line);padding:10px 15px;background:white;color:var(--ink);font:inherit;font-weight:600;border-radius:7px;cursor:pointer}
+button:hover,.file:hover{background:#e9f3f3}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover{background:#066a6e}button:disabled{opacity:.5;cursor:default}
+#file{max-width:280px}#status{margin-top:12px;font-size:13px;color:var(--muted)}#status.error{color:#a1362a}
+.tabs{display:flex;gap:6px;margin:24px 0 16px;border-bottom:1px solid var(--line)}
+.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted)}.tabs button.active{border-color:var(--teal);color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.metric span{color:var(--muted);font-size:13px;font-weight:600}.metric strong{display:block;font-size:34px;line-height:1.25;margin:6px 0}
+.metric small{color:var(--muted)}.positive{color:var(--teal)}.negative{color:var(--red)}.neutral{color:var(--gray)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.barrow{margin:14px 0}.barlabel{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:5px}
+.track{height:11px;border-radius:20px;background:#ebf0f1;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--teal)}
+.action{padding:12px 0;border-bottom:1px solid var(--line)}.action:last-child{border-bottom:0}.action p{font-size:13px;color:var(--muted)}
+.tag{font-size:12px;font-weight:600;border-radius:5px;padding:3px 7px;background:#edf2f2;display:inline-block}.tag.bad{background:#fce8e4;color:#9b3d31}.tag.good{background:#def3ed;color:#086d60}
+.tablewrap{overflow:auto;margin-top:12px;max-height:480px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{position:sticky;top:0;background:#eef3f4;color:#425963;font-weight:600}td,th{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td.review{min-width:250px}
+select,input[type=search]{border:1px solid var(--line);background:white;border-radius:7px;padding:9px;font:inherit;color:var(--ink)}
+.muted{color:var(--muted);font-size:13px}.note{background:#e9f3f1;border-left:3px solid var(--teal);border-radius:5px;padding:12px 15px;margin:16px 0;font-size:13px}
+.hidden{display:none!important}footer{font-size:12px;color:var(--muted);margin-top:24px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}header{padding:18px 20px}.local{display:none}main{padding:18px 14px}}
+</style></head><body>
+<header><div><h1>Product Feedback Intelligence</h1><p>Customer experience &amp; product quality analytics · Nikhil Korvi</p></div><span class="local">● Local NLP model</span></header>
+<main>
+<section class="panel"><h2>Review dataset</h2><div class="controls"><button class="primary" id="sample">Analyze sample reviews</button><input id="file" type="file" accept=".csv,text/csv" aria-label="Upload review CSV"><button id="upload">Analyze CSV</button><button class="push" id="download" disabled>Export results</button></div><div id="status" role="status">Choose the fictional sample or upload a CSV with product and review columns.</div></section>
+<nav class="tabs" aria-label="Dashboard sections"><button class="active" data-tab="overview">Overview</button><button data-tab="reviews">Review details</button><button data-tab="validation">Model validation</button></nav>
+<section id="overview"><div id="metrics" class="metrics"></div><div class="cols"><div class="panel"><h2>Sentiment breakdown</h2><div id="sentiments" class="muted">Analyze reviews to begin.</div></div><div class="panel"><h2>Top negative feedback topics</h2><div id="issues" class="muted">Analyze reviews to begin.</div></div></div>
+<div class="cols"><div class="panel"><h2>Product comparison</h2><p class="muted">Negative review count and share by product</p><div id="products"></div></div><div class="panel"><h2>Recommended next steps</h2><p class="muted">Rule-based suggestions, prioritized by negative review count.</p><div id="actions"></div></div></div><div id="modelnote" class="note">Predictions are generated by a supervised text model and should be reviewed by a human. No information is sent to an external AI service.</div></section>
+<section id="reviews" class="panel hidden"><div class="controls"><h2 style="margin:0">Individual review predictions</h2><select id="filter" aria-label="Sentiment filter"><option value="All">All sentiments</option><option>Positive</option><option>Neutral</option><option>Negative</option></select><input type="search" id="search" placeholder="Search review or product" aria-label="Search"><span id="rowcount" class="muted"></span></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Customer review</th><th>Predicted sentiment</th><th>Predicted topic</th><th>Unfamiliar wording</th></tr></thead><tbody id="reviewrows"></tbody></table></div></section>
+<section id="validation" class="hidden"><div class="panel"><h2>Held-out validation</h2><p>30 fictional reviews labeled manually, separate from 108 training examples. This small test is not a production accuracy estimate.</p><div class="metrics" id="validmetrics"></div><div class="note">Mixed opinions, negation and unfamiliar language are important limitations. The system uses one sentiment and one topic per review.</div><button id="validate">Run validation</button><div id="validstatus" class="muted"></div><div class="tablewrap"><table><thead><tr><th>Customer review</th><th>Expected sentiment</th><th>Predicted sentiment</th><th>Expected topic</th><th>Predicted topic</th></tr></thead><tbody id="validrows"></tbody></table></div></div></section>
+<footer>Independent case-study prototype · Synthetic demo data · Offline multinomial Naive Bayes · Human review required</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let current=null;let busy=false;
+function el(tag,text='',cls=''){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x}
+function clear(id){$(id).replaceChildren()}
+function status(t,error=false){$('status').textContent=t;$('status').className=error?'error':''}
+function metric(label,value,detail,cls=''){const d=el('div','','metric');d.append(el('span',label),el('strong',value,cls),el('small',detail));return d}
+function bar(label,detail,pct,color){const d=el('div','','barrow'),l=el('div','','barlabel'),t=el('div','','track'),f=el('div','','fill');l.append(el('span',label),el('strong',detail));f.style.width=Math.max(0,Math.min(pct,100))+'%';f.style.background=color;t.append(f);d.append(l,t);return d}
+const colors={Positive:'#087e81',Neutral:'#82929a',Negative:'#c35447'};
+const percent=(n,d)=>d?Math.round(n/d*100):0;
+function render(data,source){
+ current=data;for(const id of ['metrics','sentiments','issues','products','actions'])clear(id);
+ $('metrics').append(metric('Total reviews',data.total,'Analyzed'),...Object.entries(data.sentiments).map(([s,n])=>metric(s,n,percent(n,data.total)+'% of reviews',s.toLowerCase())));
+ for(const [s,n] of Object.entries(data.sentiments))$('sentiments').append(bar(s,n+' reviews · '+percent(n,data.total)+'%',percent(n,data.total),colors[s]));
+ if(!data.issues.length){$('issues').append(el('p','No negative predictions.'));$('actions').append(el('p','Continue monitoring customer feedback.'))}
+ for(const i of data.issues){
+  $('issues').append(bar(i.topic,i.count+' reviews',percent(i.count,data.sentiments.Negative),'#c35447'));
+  const d=el('div','','action');d.append(el('strong',i.topic+' · '+i.count+' negative'),el('p',i.action));$('actions').append(d);
+ }
+ for(const p of data.products)$('products').append(bar(p.product,p.negative+' / '+p.total+' · '+percent(p.negative,p.total)+'%',percent(p.negative,p.total),'#c35447'));
+ $('modelnote').textContent='AI predicts text sentiment and topic; dashboard totals are calculated from those predictions. '+data.review_needed+' review(s) flagged for unfamiliar wording; even unflagged predictions may be wrong. Recommendations are rule-based.';
+ $('download').disabled=false;status(source+' · '+data.total+' reviews analyzed');renderRows();switchTab('overview');
+}
+function switchTab(tab){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));for(const id of ['overview','reviews','validation'])$(id).classList.toggle('hidden',id!==tab)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function row(cells,body){const tr=el('tr');cells.forEach((c,i)=>{let td=el('td');if(i===1&&body==='reviewrows'||i===0&&body==='validrows')td.className='review';td.append(c instanceof Node?c:document.createTextNode(c));tr.append(td)});$(body).append(tr)}
+function renderRows(){if(!current)return;clear('reviewrows');const term=$('search').value.toLowerCase(),f=$('filter').value;
+ const rows=current.rows.filter(r=>(f==='All'||r.sentiment===f)&&(r.product+' '+r.review).toLowerCase().includes(term));
+ $('rowcount').textContent=rows.length+' reviews';for(const r of rows)row([r.product,r.review,el('span',r.sentiment,'tag '+(r.sentiment==='Negative'?'bad':r.sentiment==='Positive'?'good':'')),r.topic,r.review_needed?'Review':'—'],'reviewrows');
+}
+$('filter').onchange=renderRows;$('search').oninput=renderRows;
+async function request(url,opts){const res=await fetch(url,opts);const data=await res.json();if(!res.ok)throw new Error(data.error||'Request failed');return data}
+async function run(fn){if(busy)return;busy=true;$('sample').disabled=$('upload').disabled=true;status('Analyzing reviews…');try{await fn()}catch(e){status(e.message,true)}finally{busy=false;$('sample').disabled=$('upload').disabled=false}}
+$('sample').onclick=()=>run(async()=>render(await request('/api/sample'),'Fictional sample dataset'));
+$('upload').onclick=()=>run(async()=>{const f=$('file').files[0];if(!f)throw Error('Choose a CSV file first.');if(f.size>3000000)throw Error('File exceeds 3 MB.');render(await request('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv:await f.text()})}),f.name)});
+$('validate').onclick=async()=>{try{$('validstatus').textContent='Testing…';const r=await request('/api/validation');clear('validmetrics');clear('validrows');
+ $('validmetrics').append(metric('Sentiment accuracy',percent(r.sentiment_correct,r.total)+'%',r.sentiment_correct+' / '+r.total+' correct'),metric('Topic accuracy',percent(r.topic_correct,r.total)+'%',r.topic_correct+' / '+r.total+' correct'),metric('Training reviews',108,'Synthetic labeled examples'),metric('Validation reviews',r.total,'Not used for training'));
+ const ordered=[...r.rows].sort((a,b)=>(Number(a.sentiment_correct)+Number(a.topic_correct))-(Number(b.sentiment_correct)+Number(b.topic_correct)));
+ for(const x of ordered)row([x.review,x.expected_sentiment,el('span',x.sentiment,'tag '+(x.sentiment_correct?'good':'bad')),x.expected_topic,el('span',x.topic,'tag '+(x.topic_correct?'good':'bad'))],'validrows');
+ $('validstatus').textContent='Completed · errors are shown first (red).';
+ }catch(e){$('validstatus').textContent=e.message}};
+$('download').onclick=()=>{if(!current)return;const keys=['product','review','sentiment','topic','review_needed'];const quote=v=>{let s=String(v);if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const csv=[keys.join(','),...current.rows.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=u;a.download='analyzed_reviews.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+</script></body></html>

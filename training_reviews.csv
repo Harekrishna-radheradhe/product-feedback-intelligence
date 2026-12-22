@@ -1,0 +1,109 @@
+review,sentiment,topic
+Assembly was easy and the instructions were clear,Positive,Assembly
+Easy to assemble with simple directions,Positive,Assembly
+Putting it together was quick and effortless,Positive,Assembly
+Great step by step assembly guide,Positive,Assembly
+The panels fit together perfectly,Positive,Assembly
+Setup was straightforward and simple,Positive,Assembly
+Assembly took about forty minutes,Neutral,Assembly
+The instructions list twelve assembly steps,Neutral,Assembly
+I assembled the unit using a screwdriver,Neutral,Assembly
+The product requires two people to assemble,Neutral,Assembly
+Setup is required before use,Neutral,Assembly
+The manual includes diagrams for assembly,Neutral,Assembly
+Assembly was difficult and the instructions were confusing,Negative,Assembly
+Hard to assemble because the directions were unclear,Negative,Assembly
+The panels would not line up during assembly,Negative,Assembly
+Frustrating setup and poor instructions,Negative,Assembly
+Putting it together took hours and was a nightmare,Negative,Assembly
+The assembly holes did not align correctly,Negative,Assembly
+Very sturdy and durable even outdoors,Positive,Durability
+Strong material that holds up well,Positive,Durability
+Excellent quality and solid construction,Positive,Durability
+The plastic has held up through heavy rain,Positive,Durability
+Built to last and feels robust,Positive,Durability
+No cracks after months of use,Positive,Durability
+The material is molded plastic,Neutral,Durability
+The frame is made of resin,Neutral,Durability
+The lid has two hinges,Neutral,Durability
+I have used this outside for one month,Neutral,Durability
+It is rated for outdoor use,Neutral,Durability
+The wall thickness is listed in the specifications,Neutral,Durability
+The plastic cracked after two weeks,Negative,Durability
+Very flimsy material and poor durability,Negative,Durability
+The hinge broke after normal use,Negative,Durability
+The lid warped in the sun,Negative,Durability
+The frame is weak and started bending,Negative,Durability
+Poor quality construction fell apart quickly,Negative,Durability
+Delivery was fast and the packaging was excellent,Positive,Packaging & delivery
+Arrived quickly in perfect condition,Positive,Packaging & delivery
+Well packed and delivered on time,Positive,Packaging & delivery
+Shipping was smooth with no damage,Positive,Packaging & delivery
+The box arrived intact and protected,Positive,Packaging & delivery
+Great packaging kept the product safe,Positive,Packaging & delivery
+The package arrived on Tuesday,Neutral,Packaging & delivery
+Delivery took five days,Neutral,Packaging & delivery
+It was shipped in two cardboard boxes,Neutral,Packaging & delivery
+The carrier left the parcel at the door,Neutral,Packaging & delivery
+The tracking number was provided,Neutral,Packaging & delivery
+The package weighs twenty pounds,Neutral,Packaging & delivery
+Arrived damaged with a crushed shipping box,Negative,Packaging & delivery
+Delivery was late and the package was torn,Negative,Packaging & delivery
+Poor packaging left the item scratched on arrival,Negative,Packaging & delivery
+Shipping damage ruined the product,Negative,Packaging & delivery
+The parcel arrived with a dent,Negative,Packaging & delivery
+The carton was crushed during delivery,Negative,Packaging & delivery
+All parts were included and labeled,Positive,Missing parts
+Every screw and bolt was included,Positive,Missing parts
+Complete hardware kit with spare parts,Positive,Missing parts
+All components were present in the box,Positive,Missing parts
+The accessories were included as expected and well organized,Positive,Missing parts
+Great to have every bracket and fastener included,Positive,Missing parts
+The hardware kit contains eight screws,Neutral,Missing parts
+There is a separate bag of bolts,Neutral,Missing parts
+The parts list includes two brackets,Neutral,Missing parts
+Replacement parts are available online,Neutral,Missing parts
+I counted the components before setup,Neutral,Missing parts
+The accessory kit includes a handle,Neutral,Missing parts
+Missing screws and bolts in the hardware kit,Negative,Missing parts
+The box was missing a bracket,Negative,Missing parts
+Several parts were not included,Negative,Missing parts
+Incomplete hardware kit with missing fasteners,Negative,Missing parts
+A handle was missing from the package,Negative,Missing parts
+Could not finish because components were missing,Negative,Missing parts
+The design is attractive and easy to use,Positive,Design & usability
+Great storage capacity and convenient lid,Positive,Design & usability
+Love the color and stylish appearance,Positive,Design & usability
+The size is perfect for my patio,Positive,Design & usability
+Comfortable seat with thoughtful design,Positive,Design & usability
+Easy to open and fits my space perfectly,Positive,Design & usability
+The box is gray and fifty inches wide,Neutral,Design & usability
+The lid opens from the top,Neutral,Design & usability
+The product comes in three colors,Neutral,Design & usability
+The storage capacity is one hundred gallons,Neutral,Design & usability
+There are two handles on the sides,Neutral,Design & usability
+The seat height is eighteen inches,Neutral,Design & usability
+The lid is hard to open and inconvenient,Negative,Design & usability
+The design is awkward and uncomfortable,Negative,Design & usability
+Too small for my needs and looks ugly,Negative,Design & usability
+The handles are difficult to grip,Negative,Design & usability
+The color is disappointing and the size is wrong,Negative,Design & usability
+Poor usability and uncomfortable seating,Negative,Design & usability
+Very happy with this purchase,Positive,General
+Excellent product and worth every penny,Positive,General
+Highly recommend this item,Positive,General
+Love it and would buy again,Positive,General
+Great value for the money,Positive,General
+Very satisfied overall,Positive,General
+I bought this item last week,Neutral,General
+This is my first purchase,Neutral,General
+The price was listed on the receipt,Neutral,General
+I ordered the product online,Neutral,General
+I am writing a review of this item,Neutral,General
+The item is available at the store,Neutral,General
+Very disappointed and regret buying this,Negative,General
+Not worth the money at all,Negative,General
+Terrible product and would not recommend,Negative,General
+Unhappy with this purchase,Negative,General
+Waste of money and poor value,Negative,General
+Overall a very bad experience,Negative,General

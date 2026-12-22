@@ -1,0 +1,31 @@
+product,review,sentiment,topic
+Deck box,The assembly guide was confusing and the panels did not fit.,Negative,Assembly
+Garden shed,Easy assembly with clear instructions.,Positive,Assembly
+Patio chair,The manual says assembly requires two people.,Neutral,Assembly
+Deck box,The hinge snapped and the plastic cracked.,Negative,Durability
+Garden shed,The sturdy construction held up outdoors.,Positive,Durability
+Patio chair,The frame is molded resin.,Neutral,Durability
+Deck box,The delivery carton was crushed and the item arrived damaged.,Negative,Packaging & delivery
+Garden shed,The package arrived on Friday.,Neutral,Packaging & delivery
+Patio chair,Fast shipping and excellent protective packaging.,Positive,Packaging & delivery
+Garden shed,Two screws and a bracket were missing.,Negative,Missing parts
+Deck box,Every bolt and fastener was included.,Positive,Missing parts
+Patio chair,The kit contains six screws and two brackets.,Neutral,Missing parts
+Patio chair,The seat is uncomfortable and the design is awkward.,Negative,Design & usability
+Deck box,The size is perfect and the lid is easy to open.,Positive,Design & usability
+Garden shed,The product is gray and comes in two sizes.,Neutral,Design & usability
+Deck box,I regret this purchase and would not recommend it.,Negative,General
+Patio chair,Great value and I would buy it again.,Positive,General
+Garden shed,I purchased this item online last week.,Neutral,General
+Deck box,The instructions were unclear and assembly was frustrating.,Negative,Assembly
+Deck box,The lid warped after only a month in the sun.,Negative,Durability
+Garden shed,The brackets were missing from the hardware kit.,Negative,Missing parts
+Patio chair,The shipping box was torn when it arrived.,Negative,Packaging & delivery
+Deck box,Love the storage capacity and stylish design.,Positive,Design & usability
+Garden shed,Solid material and excellent durability.,Positive,Durability
+Patio chair,"I love the look, but the seat feels uncomfortable.",Negative,Design & usability
+Deck box,Not easy to assemble despite the clear manual.,Negative,Assembly
+Garden shed,"The product is fine, nothing special.",Neutral,General
+Patio chair,The parcel was late but the item arrived in perfect condition.,Neutral,Packaging & delivery
+Deck box,It looks fine but one hinge broke.,Negative,Durability
+Garden shed,Excellent product; very happy overall.,Positive,General
