@@ -4,7 +4,9 @@ An open-source, AI-assisted portfolio project for analyzing fictional consumer-p
 
 ## Project demonstration
 
-[Watch the screen-recorded demonstration on Google Drive](https://drive.google.com/file/d/1I_EaIoxuShhYbiOMsXd9UP82ipVIFST_/view)
+[![Product Feedback Intelligence dashboard — click to watch the video demonstration](assets/demo-preview.webp)](https://drive.google.com/file/d/1I_EaIoxuShhYbiOMsXd9UP82ipVIFST_/view)
+
+**[▶ Watch the video demonstration](https://drive.google.com/file/d/1I_EaIoxuShhYbiOMsXd9UP82ipVIFST_/view)** · Opens the video player in Google Drive.
 
 The demo walks through the dashboard, sentiment and topic classification, model validation, CSV upload, and exporting analyzed feedback using fictional data.
 
