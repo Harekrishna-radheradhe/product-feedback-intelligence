@@ -2,6 +2,12 @@
 
 An open-source, AI-assisted portfolio project for analyzing fictional consumer-product feedback. It demonstrates a reproducible business-analysis workflow using a local machine-learning model, rather than a production-ready accuracy claim.
 
+## Project demonstration
+
+[Watch the screen-recorded demonstration on Google Drive](https://drive.google.com/file/d/1I_EaIoxuShhYbiOMsXd9UP82ipVIFST_/view)
+
+The demo walks through the dashboard, sentiment and topic classification, model validation, CSV upload, and exporting analyzed feedback using fictional data.
+
 ## Features
 
 - Sentiment and product-topic classification with supervised NLP.
